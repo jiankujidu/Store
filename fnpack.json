@@ -8,405 +8,34 @@
     "version": 2
   },
   "apps": {
-    "fnlogpush": {
-      "display_name": "日志哨兵",
-      "desc": "飞牛NAS日志监控与多渠道推送工具，支持Docker容器监控、WebSocket实时推送健康状态，实时监控系统日志和备份进度，支持企业微信、钉钉、飞书、Bark、PushPlus、魔法推送、MeoW等推送渠道",
+    "1panel": {
+      "display_name": "1Panel",
+      "desc": "1Panel 官方服务器运维面板（V2 版本）。提供网站、数据库、Docker 容器、计划任务、证书与 AI 智能体的一站式管理，容器 restart:always 策略，关机重启后自动恢复运行。",
       "platform": [
         "all"
       ],
       "categories": [
         "系统工具"
       ],
-      "icon_url": "fnlogpush/ICON_256.PNG",
-      "preview_urls": [
-        "fnlogpush/Preview/screenshot_20260328_235846_com.trim.app.jpg",
-        "fnlogpush/Preview/screenshot_20260328_235900_com.trim.app.jpg",
-        "fnlogpush/Preview/screenshot_20260328_235926_com.trim.app.jpg",
-        "fnlogpush/Preview/screenshot_20260328_235952_com.trim.app.jpg",
-        "fnlogpush/Preview/screenshot_20260329_000017_com.trim.app.jpg",
-        "fnlogpush/Preview/screenshot_20260329_000040_com.trim.app.jpg",
-        "fnlogpush/Preview/screenshot_20260329_000102_com.trim.app.jpg"
-      ],
-      "run_as": "root",
-      "install_type": "",
-      "is_docker": false,
-      "maintainer": "一起瞎折腾",
-      "maintainer_url": "https://github.com/jiankujidu/Store",
-      "distributor": "一起瞎折腾",
-      "distributor_url": "https://github.com/jiankujidu/Store",
-      "bug_report_url": "https://jiankujidu.github.io",
-      "releases": {
-        "1.5.3": {
-          "changelog": "- 修复「Bark 推送配置保存不了」— pydantic 模型 BarkConfig 缺 device_key 字段，且 server_url 与前端/工厂期望的 server 字段名不符。pydantic 嵌套模型 extra 默认 ignore，model_validate + model_dump 会静默丢弃这两个字段，接口仍返回成功，导致配置保存后永不生效\n- 修复「PushPlus 主题配置保存不了」— PushPlusConfig 缺 topic 字段（同类问题，全项目扫描发现）\n- 新增 12 项渠道模型字段对齐测试，从机制上防止这一类「静默丢字段」问题复发\n- 同步 package-lock.json 版本号",
-          "packages": {
-            "all": {
-              "download_url": "fnlogpush/fnlogpush.fpk",
-              "sha256": "a0a370bc094a312a01e7e7fc8f508fc347f73ca1f031e91af64a237cc1232175",
-              "size": 987717
-            }
-          },
-          "updated_at": "2026-09-26"
-        }
-      }
-    },
-    "fnclearup": {
-      "display_name": "清理精灵",
-      "desc": "智能扫描系统，精准识别已卸载应用、网盘挂载和 Docker 的残留目录及重复文件，一键安全清理 - Node.js 版",
-      "platform": [
-        "all"
-      ],
-      "categories": [
-        "系统工具"
-      ],
-      "icon_url": "fnclearup/ICON_256.PNG",
-      "preview_urls": [
-        "fnclearup/Preview/screenshot_20260428_100127_com.trim.app.jpg",
-        "fnclearup/Preview/screenshot_20260428_100137_com.trim.app.jpg"
-      ],
-      "run_as": "root",
-      "install_type": "",
-      "is_docker": false,
-      "maintainer": "一起瞎折腾",
-      "maintainer_url": "https://github.com/jiankujidu/Store",
-      "distributor": "一起瞎折腾",
-      "distributor_url": "https://github.com/jiankujidu/Store",
-      "bug_report_url": "https://jiankujidu.github.io",
-      "releases": {
-        "0.11.0": {
-          "changelog": "### v0.11.0\n- 安全修复：CSRF 跨站请求防护（POST 写操作需网关认证 X-Trim-Userid 或同源）\n- 安全修复：sysclean 裸目标 id 不再能直接清理，路径白名单支持 glob（/vol*/@appcenter）\n- 完善：所有扫描页面（空间/相似/异常/重名）统一添加目录浏览按钮\n- 新增：P2-3 去重双段预哈希（头+尾 4KB，替代单段头部）\n- 新增：P2-2 重名冲突检测（重名 Tab，跨目录同名分组）\n- 新增：P2-1 下载残留检测（.part/.crdownload/.download/.partial/.aria2）\n- 新增：P0-3 异常文件检测（空文件/无效软链/损坏媒体）\n- 新增：P0-2 相似图片/视频检测（dHash + ffmpeg）\n- 新增：P0-1 磁盘空间分析（空间 Tab，卷用量/目录下钻/类型分布/大文件）\n- 分类分组：系统清理 5 类分类浏览（对齐 MangoDisk）\n- 测试覆盖：124/124",
-          "updated_at": "2026-09-19T16:55:36+08:00",
-          "packages": {
-            "all": {
-              "download_url": "fnclearup/fnclearup.fpk",
-              "sha256": "a27a861b647ecce2a9cb64b9e3d29fd40e35c48ff3191ca970b389ab8c9ec2d1",
-              "size": 494519
-            }
-          }
-        }
-      }
-    },
-    "fnm3u8": {
-      "display_name": "m3u8下载器",
-      "desc": "支持多线程、多任务、断点续传的m3u8视频下载器，支持AES解密、批量下载、直播录制",
-      "platform": [
-        "all"
-      ],
-      "categories": [
-        "影音娱乐"
-      ],
-      "icon_url": "fnm3u8/ICON_256.PNG",
-      "preview_urls": [
-        "fnm3u8/Preview/screenshot_20260525_000100_com.trim.app.jpg"
-      ],
-      "run_as": "package",
-      "install_type": "",
-      "is_docker": false,
-      "maintainer": "一起瞎折腾",
-      "maintainer_url": "https://github.com/jiankujidu/Store",
-      "distributor": "一起瞎折腾",
-      "distributor_url": "https://github.com/jiankujidu/Store",
-      "bug_report_url": "https://jiankujidu.github.io",
-      "releases": {
-        "0.1.0": {
-          "changelog": "v0.1.0\n- 初始版本：m3u8视频下载，支持多线程/断点续传/AES解密/批量下载/直播录制\n- 状态筛选：全部/进行中/已完成/失败\n- 批量操作：全暂停/全开始/删除已完成\n- 浅色主题切换\n- 赞助功能\n- 安装/升级统计上报",
-          "updated_at": "2026-06-20T23:24:53+08:00",
-          "packages": {
-            "all": {
-              "download_url": "fnm3u8/fnm3u8.fpk",
-              "sha256": "90f4c828c035d19ea40dc74f4860ded55e49ed6ad94d824904043ecf7180c665",
-              "size": 376765
-            }
-          }
-        }
-      }
-    },
-    "fnm3u8dl": {
-      "display_name": "m3u8DL 专业下载器",
-      "desc": "专业视频下载工具，N_m3u8DL-RE 完整 Node.js 重写版，HLS+DASH+MSS 三协议解析、AES-128/SAMPLE-AES 自动解密、多线程并发下载、断点续传、批量添加、直播录制、网页嗅探、yt-dlp 下载、Cookie 管理、格式选择、实时速度/ETA显示、493个TDD测试覆盖",
-      "platform": [
-        "all"
-      ],
-      "categories": [
-        "影音娱乐"
-      ],
-      "icon_url": "fnm3u8dl/ICON_256.PNG",
-      "preview_urls": [
-        "fnm3u8dl/Preview/screenshot_20260526_192358_com.trim.app.jpg",
-        "fnm3u8dl/Preview/screenshot_20260526_192414_com.trim.app.jpg"
-      ],
-      "run_as": "package",
-      "install_type": "",
-      "is_docker": false,
-      "maintainer": "一起瞎折腾",
-      "maintainer_url": "https://github.com/jiankujidu/Store",
-      "distributor": "一起瞎折腾",
-      "distributor_url": "https://github.com/jiankujidu/Store",
-      "bug_report_url": "https://jiankujidu.github.io",
-      "releases": {
-        "0.9.0": {
-          "changelog": "v0.9.0\n对标 N_m3u8DL-RE 等开源项目优化 + 联系作者\n\n- save-pattern 命名模板: <Resolution>/<Bandwidth> 等占位符\n- custom-hls-method 加密覆盖: 手动指定 AES_128_ECB/NONE + KEY/IV\n- 批量任务导出/导入: /api/tasks/export + /api/tasks/import\n- 任务快照: JSON 保留每任务独立参数\n- 文件名兜底截断: 超 200 字符防 ENAMETOOLONG\n- 新增联系作者按钮: 弹窗显示 GitHub 仓库地址，支持一键复制\n- 已实现免改: ad-keyword 过滤 / ENDLIST 停录 / 限速\n\nv0.8.2\n10 项功能增强 + Code Review 5 项修复\n\n- O1: SSE 实时推送替代 3s 轮询\n- O2: per-task 实时速度 sparkline 折线图\n- O3: 智能 ETA — 30s 加权平均速度\n- O4: 断点续传 v2 — 跳过已下载 segment\n- O5: 多 part 并发下载 — worker pool\n- O6: aria2c 后端支持（检测到时自动启用）\n- O7: 批量操作面板 — 全选/反选/导出/重试/暂停/恢复/删除\n- O8: 拖拽排序 + 任务标签\n- O9: 内置视频播放器（HTTP Range 边下边播）\n- O10: M3U 列表导入 + 下载历史\n- Code Review 5 项修复\n- 修复: 页面底部版本号硬编码 0.8.0 → 0.8.2\n\nv0.8.1\n格式修复 + Code Review 重构\n\n- 修复: 输出格式始终为 .ts（muxFormat='mp4' 默认）\n- 修复: ffmpeg 只映射第一路流（-map 0 保留所有流）\n- 修复: 混流后 finalSize 仍读 .ts\n- 修复: 混流后 .ts 源文件残留\n- 修复: yt-dlp 硬编码 .mp4（动态使用 muxFormat）\n- 修复: ffmpeg/mkvmerge 无超时（加 timeout: 300000）\n- 测试: 159/159 pass\n\nv0.8.0\n- 视觉重构: 蓝紫色系主题 + 交互动效 + 任务卡状态色条 + 骨架屏\n- 新增: 网页嗅探 m3u8 + yt-dlp 下载模式 + Cookie 管理模块\n- 新增: yt-dlp 格式下拉框选择 + 显示网站名/18+标签/播放量等\n- 安全: Cookie 上传 1MB 限制 + 路径穿越校验\n- 优化: KPI 速度完成后归零 + 嗅探 fallback 去重\n- 测试: 493+ pass，inline onclick 全量覆盖",
-          "updated_at": "2026-09-21T14:37:01+08:00",
-          "packages": {
-            "all": {
-              "download_url": "fnm3u8dl/fnm3u8dl.fpk",
-              "sha256": "61c696bdda87162871c876db7da3b07efb6f5fe4346f9b3f418d6b0974048485",
-              "size": 6657470
-            }
-          }
-        }
-      }
-    },
-    "fnytdlp": {
-      "display_name": "视频下载器",
-      "desc": "集成 yt-dlp 的飞牛 NAS 视频下载工具，支持 1872+ 视频站（YouTube/B站/抖音/西瓜/微博/推特 等），自适应 x86_64/aarch64 双 binary，KPI Dashboard + SSE 实时进度 + 任务详情弹窗 + 下载路径浏览 + 多网站 Cookie 任务级透传 + SponsorBlock 广告跳过 + 频道订阅自动检查新内容（增量下载 + 表格化 UI）",
-      "platform": [
-        "all"
-      ],
-      "categories": [
-        "影音娱乐"
-      ],
-      "icon_url": "fnytdlp/ICON_256.PNG",
-      "preview_urls": [
-        "fnytdlp/Preview/screenshot_20260609_234454_com.trim.app.jpg",
-        "fnytdlp/Preview/screenshot_20260609_234459_com.trim.app.jpg",
-        "fnytdlp/Preview/screenshot_20260609_234507_com.trim.app.jpg",
-        "fnytdlp/Preview/screenshot_20260609_234523_com.trim.app.jpg"
-      ],
-      "run_as": "package",
-      "install_type": "",
-      "is_docker": false,
-      "maintainer": "一起瞎折腾",
-      "maintainer_url": "https://github.com/jiankujidu/Store",
-      "distributor": "一起瞎折腾",
-      "distributor_url": "https://github.com/jiankujidu/Store",
-      "bug_report_url": "https://jiankujidu.github.io",
-      "releases": {
-        "0.7.2": {
-          "changelog": "v0.7.2\n\n质量预设/容器格式点击修复 + 单链接质量下拉框 + FFmpeg 路径设置\n\n- 🐛 修复质量预设/容器格式按钮点击无反应: 补齐缺失CSS(基础/hover/选中态)+DOM0级绑定兜底\n- ⬇️ 单链接质量下拉框: 粘单链接解析后按实际分辨率/音频档生成下拉框, video-only自动拼最佳音频\n- 🎞️ FFmpeg 路径设置+自动检测: 设置→高级新增路径输入框+🔍检测按钮, 检测到自动保存, 转码时 yt-dlp 收到 --ffmpeg-location 调用\n- 🗑 移除首页视频/音频分类 tab: 按ext筛选对下载中任务(ext为空)无效, 两个分类已删除\n",
-          "updated_at": "2026-09-22",
-          "packages": {
-            "all": {
-              "download_url": "fnytdlp/fnytdlp.fpk",
-              "sha256": "6cf53fb2ab884913c7ecd5c42beec07a82ace431dcc09ee78c06684374942321",
-              "size": 80176744
-            }
-          }
-        }
-      }
-    },
-    "fngetcookie": {
-      "display_name": "Cookie 提取器",
-      "desc": "通过代理方式自动捕获网站 Cookie 的工具。输入目标网站登录地址，在嵌入式浏览器中完成登录后自动提取 Cookie，支持复制 Netscape/JSON/Header 三种格式。",
-      "platform": [
-        "all"
-      ],
-      "categories": [
-        "系统工具"
-      ],
-      "icon_url": "fngetcookie/ICON_256.PNG",
-      "preview_urls": [
-        "fngetcookie/Preview/screenshot_20260613_082444_com.trim.app.jpg",
-        "fngetcookie/Preview/screenshot_20260613_082541_com.trim.app.jpg"
-      ],
-      "run_as": "package",
-      "install_type": "",
-      "is_docker": false,
-      "maintainer": "一起瞎折腾",
-      "maintainer_url": "https://github.com/jiankujidu/Store",
-      "distributor": "一起瞎折腾",
-      "distributor_url": "https://github.com/jiankujidu/Store",
-      "bug_report_url": "https://jiankujidu.github.io",
-      "releases": {
-        "0.2.1": {
-          "changelog": "v0.2.1\n安全加固与稳定性优化\n\n- 安全加固：SSRF 防内网/云元数据访问，CORS 同源校验，静态资源白名单防源码泄露\n- Cookie 增强：SameSite / Max-Age 完整解析，严格域匹配 + 路径前缀匹配\n- Cookie 持久化：应用重启后自动恢复，原子写入 + 损坏备份回退\n- 单条删除 + 值显隐：悬停删除指定 Cookie，敏感值默认隐藏\n- 会话测试：用已捕获 Cookie 重放请求验证登录态\n- 过期处理：Max-Age=0 / 已过期 Set-Cookie 自动删除\n- 稳定性：async 路由异常兜底，请求体上限，上游超时与连接清理",
-          "updated_at": "2026-09-11T09:27:52+08:00",
-          "packages": {
-            "all": {
-              "download_url": "fngetcookie/fngetcookie.fpk",
-              "sha256": "9becef952bf6f496cf341be2c751ade063accb3d8392ebf61c9ae250a05ae853",
-              "size": 287732
-            }
-          }
-        }
-      }
-    },
-    "freepanel": {
-      "display_name": "七玄Panel",
-      "desc": "免费开源的 NAS/浏览器导航面板：导航卡片管理、系统状态监控、天气/时钟小部件、内网/外网切换、主题外观、多账户隔离；JSON 持久化，无需数据库",
-      "platform": [
-        "all"
-      ],
-      "categories": [
-        "系统工具"
-      ],
-      "icon_url": "freepanel/ICON_256.PNG",
+      "icon_url": "1panel/ICON_256.PNG",
       "preview_urls": [],
       "run_as": "root",
       "install_type": "",
-      "is_docker": false,
-      "maintainer": "一起瞎折腾",
-      "maintainer_url": "https://github.com/jiankujidu/Store",
-      "distributor": "一起瞎折腾",
-      "distributor_url": "https://github.com/jiankujidu/Store",
-      "bug_report_url": "https://github.com/jiankujidu/Store/issues",
-      "releases": {
-        "1.4.2": {
-          "changelog": "v1.4.2 功能对齐补全（重要）：所有功能对齐 sun-panel 原版\n- 新增数据备份与恢复：控制台一键导出 JSON 备份 / 从备份恢复（含设置+分类+链接），不影响账号密码，对齐 sun-panel 的 Import/Export\n- 分类支持拖拽排序\n- 卡片风格设置真正生效：玻璃拟态 / 紧凑 / 仅图标\n- 单链接图标样式生效：实底 / 透明 / 圆形\n- 自动切换主题生效：按本地时间 6:00–18:00 浅色、其余深色\n- 时钟时区设置生效\n- 用户可见分类生效：按账户白名单过滤\n- 分类新增「访客隐藏」右键开关：公开模式下可隐藏指定分类\n- 升级保留数据",
-          "updated_at": "2026-10-14",
-          "packages": {
-            "all": {
-              "download_url": "https://github.com/jiankujidu/Store/releases/download/freepanel-v1.4.2/freepanel.fpk",
-              "sha256": "c85a8721eaeb486d712b8923102a249a114e5daaf79977aa3add72216a86c360",
-              "size": 20227868
-            }
-          }
-        },
-        "1.3.1": {
-          "changelog": "v1.3.1 观感修正与发布包修复（重要升级）\n- 天气组件一次迁移关闭：旧版默认开启天气（sun-panel 原版无天气），升级时对未显式配置过城市的用户自动关闭，升级后默认观感即对齐原版；显式配过城市的用户保留选择\n- 访客体验修复：公开模式下匿名访客可正常读取面板数据与系统状态（此前分类/设置/监控接口对未登录请求报错，导致公开面板空白、监控显示未登录）\n- 新增分享直链：面板地址带 #/?guest=1 即可免点击直接进入访客模式\n- 修复设置保存接口的空内容防护（避免异常请求写坏设置文件）\n- 清理 jar 内多代前端资产积压（包体 20.6MB→20.2MB）\n- 沿用 v1.3.0 sun-panel 原版组件级 UI 复刻；应用 id / 数据目录不变，升级保留数据",
-          "updated_at": "2026-10-14",
-          "packages": {
-            "all": {
-              "download_url": "https://github.com/jiankujidu/Store/releases/download/freepanel-v1.3.1/freepanel.fpk",
-              "sha256": "2cc98aa0a24d9191cc6edbabd2b4971252dbb00bf0755251f6062ad587a35098",
-              "size": 20219196
-            }
-          }
-        },
-        "1.3.0": {
-          "changelog": "v1.3.0 界面对齐 sun-panel 原版（组件级复刻）\n- 面板 UI 按 sun-panel 原版逐组件复刻：全屏壁纸+暗色遮罩、大标题+分隔符+时钟、搜索框、分组纵向排列、宫格/详情双形态图标\n- 图标卡片对齐原版：70×70 圆角(16px)半透明卡片 #2a2a2a6b，宫格标题置于卡片下方并带文字投影；详情卡为 70px 图标区+标题+描述\n- 网格对齐原版：宫格 minmax(75px)/详情 minmax(200px)，间距 18px，500px 以下详情降为 150px\n- 系统监控对齐原版：info 模式为 60px 图标+label/值+白色细进度条；icon 模式为环形进度；移除此前的彩色进度条与网卡卡片的自定义样式\n- 天气小部件改为默认关闭（原版无天气），需要时可在控制台开启\n- 新增统一图标渲染组件 PanelIcon（iconify / 图片 / favicon / 首字母回退）\n- 沿用 v1.2.2 登录页文字隐形修复；应用 id / 反代前缀 / 数据目录不变，升级保留数据",
-          "updated_at": "2026-10-13",
-          "packages": {
-            "all": {
-              "download_url": "https://github.com/jiankujidu/Store/releases/download/freepanel-v1.3.0/freepanel.fpk",
-              "sha256": "ae3b8af387c575f01f1f16cc8b591c9bbe75aa8ff929ff37a5e188e9cb1a11ae",
-              "size": 20627363
-            }
-          }
-        },
-        "1.2.0": {
-          "changelog": "v1.2.0 界面对齐 sun-panel 原版\n- 全新面板界面：全屏壁纸（模糊+缩放+暗色遮罩）、大标题+分隔符+时钟、搜索框、系统状态监控卡片行\n- 图标双形态：宫格(icon)圆角图标 / 详情(info)卡片（70px 大图标+描述文字），控制台可切换\n- 分组纵向排列、悬停显示分组操作按钮、右下角悬浮按钮组（内网/外网切换、外观设置、控制台、退出）\n- 搜索框/时钟/天气/系统监控全部重做为半透明卡片风格；时钟支持显示秒\n- 控制台新增「面板外观」设置区：大标题文字、壁纸模糊度、遮罩浓度、边距、内容最大宽度、图标样式、图标文字色、隐藏描述/标题等\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.1.0\n- 搜索引擎：搜索框支持多引擎下拉切换，控制台可自定义增删改搜索引擎（名称/URL/图标）\n- 图标系统：链接图标支持 iconify 名称、本地上传、图库选择、favicon 一键获取；支持图标背景色与圆形/方形样式\n- 内网/外网双地址：链接可分别配置内网与外网地址，顶栏一键切换可见范围，右键菜单可选地址打开\n- 卡片交互：中键新窗口打开、右键菜单（新窗口/小窗/当前页/复制地址）、iframe 小窗预览、HTML5 拖拽排序（分类内排序 + 跨分类移动）\n- 图库/文件管理：图片上传（图标/壁纸分类）、删除、复制外链、一键设为壁纸\n- Docker 面板：容器列表、启动/停止/重启（经 Docker Engine API，控制台配置 endpoint 与 TLS）\n- 公开模式：开启后未登录访客可只读浏览面板；敏感字段（Docker endpoint、自定义 JS）对访客隐藏\n- 会话时长可配置（默认 168 小时）；页脚自定义文本；自定义 JS 注入\n- 加载性能：本地缓存优先渲染 + 骨架屏\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.0.5\n- 桌面入口改为浏览器打开：ui/config 入口类型由 iframe（桌面内嵌弹窗）改为 url，点击桌面图标将在浏览器新标签页打开 http://<NAS IP>:47960，不再弹桌面小窗\n- manifest 新增 service_port=47960，与桌面入口声明的端口一致\n- 版本号同步升级为 1.0.5（登录页/顶栏/浏览器标题可见）\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.0.4\n- 版本号展示：登录页标题下方、顶栏logo 旁新增版本徽标，浏览器标签标题同步为「七玄Panel v1.0.4」；版本由后端 bootstrap 接口下发（freepanel.version 配置，jar manifest 兜底）\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.0.3\n- 全新品牌：更名「七玄Panel」，更换七玄 logo（应用中心图标、桌面入口图标、前端 favicon/登录页/顶栏同步更新）\n- 面板标题默认值改为 七玄Panel\n\nv1.0.2\n- 修复桌面入口打开白屏/404：新增网关前缀剥离过滤器，兼容飞牛 /app/freepanel 反代透传前缀\n- 修复无限 forward 循环导致的 500\n- 前端资源基址改为 /app/freepanel/ 绝对前缀\n\nv1.0.1\n- 补齐 ui/config 桌面入口配置；默认端口 47960\n- 新增 socat unix socket 桥\n\nv1.0.0\n- 导航卡片管理、系统状态监控、天气/时钟小部件、多账户隔离、JSON 持久化",
-          "updated_at": "2026-10-13",
-          "packages": {
-            "all": {
-              "download_url": "freepanel/freepanel.fpk",
-              "sha256": "2e97be702c13e6802bbd12823ccea011aa38f775fa4ab574b2629638adf8d82a",
-              "size": 21689426
-            }
-          }
-        },
-        "1.2.1": {
-          "changelog": "v1.2.1 体验修复\n- 登录页新增密码显示/隐藏开关（眼睛按钮），不再依赖浏览器自带行为\n- 修复应用图标格式：图标重编码为标准 RGBA PNG（8bit 非交错、无 iCCP 色域块），修复飞牛桌面图标无法刷新/显示默认图标的问题\n- 清理 jar 内历代版本积压的旧前端资产（包体从 21.7MB 降至 20.1MB）\n- Docker 面板连接失败提示中的应用名称统一为七玄Panel\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.2.0 界面对齐 sun-panel 原版\n- 全新面板界面：全屏壁纸（模糊+缩放+暗色遮罩）、大标题+分隔符+时钟、搜索框、系统状态监控卡片行\n- 图标双形态：宫格(icon)圆角图标 / 详情(info)卡片（70px 大图标+描述文字），控制台可切换\n- 分组纵向排列、悬停显示分组操作按钮、右下角悬浮按钮组（内网/外网切换、外观设置、控制台、退出）\n- 搜索框/时钟/天气/系统监控全部重做为半透明卡片风格；时钟支持显示秒\n- 控制台新增「面板外观」设置区：大标题文字、壁纸模糊度、遮罩浓度、边距、内容最大宽度、图标样式、图标文字色、隐藏描述/标题等\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.1.0\n- 搜索引擎：搜索框支持多引擎下拉切换，控制台可自定义增删改搜索引擎（名称/URL/图标）\n- 图标系统：链接图标支持 iconify 名称、本地上传、图库选择、favicon 一键获取；支持图标背景色与圆形/方形样式\n- 内网/外网双地址：链接可分别配置内网与外网地址，顶栏一键切换可见范围，右键菜单可选地址打开\n- 卡片交互：中键新窗口打开、右键菜单（新窗口/小窗/当前页/复制地址）、iframe 小窗预览、HTML5 拖拽排序（分类内排序 + 跨分类移动）\n- 图库/文件管理：图片上传（图标/壁纸分类）、删除、复制外链、一键设为壁纸\n- Docker 面板：容器列表、启动/停止/重启（经 Docker Engine API，控制台配置 endpoint 与 TLS）\n- 公开模式：开启后未登录访客可只读浏览面板；敏感字段（Docker endpoint、自定义 JS）对访客隐藏\n- 会话时长可配置（默认 168 小时）；页脚自定义文本；自定义 JS 注入\n- 加载性能：本地缓存优先渲染 + 骨架屏\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.0.5\n- 桌面入口改为浏览器打开：ui/config 入口类型由 iframe（桌面内嵌弹窗）改为 url，点击桌面图标将在浏览器新标签页打开 http://<NAS IP>:47960，不再弹桌面小窗\n- manifest 新增 service_port=47960，与桌面入口声明的端口一致\n- 版本号同步升级为 1.0.5（登录页/顶栏/浏览器标题可见）\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.0.4\n- 版本号展示：登录页标题下方、顶栏logo 旁新增版本徽标，浏览器标签标题同步为「七玄Panel v1.0.4」；版本由后端 bootstrap 接口下发（freepanel.version 配置，jar manifest 兜底）\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.0.3\n- 全新品牌：更名「七玄Panel」，更换七玄 logo（应用中心图标、桌面入口图标、前端 favicon/登录页/顶栏同步更新）\n- 面板标题默认值改为 七玄Panel\n\nv1.0.2\n- 修复桌面入口打开白屏/404：新增网关前缀剥离过滤器，兼容飞牛 /app/freepanel 反代透传前缀\n- 修复无限 forward 循环导致的 500\n- 前端资源基址改为 /app/freepanel/ 绝对前缀\n\nv1.0.1\n- 补齐 ui/config 桌面入口配置；默认端口 47960\n- 新增 socat unix socket 桥\n\nv1.0.0\n- 导航卡片管理、系统状态监控、天气/时钟小部件、多账户隔离、JSON 持久化",
-          "updated_at": "2026-10-13",
-          "packages": {
-            "all": {
-              "download_url": "https://github.com/jiankujidu/Store/releases/download/freepanel-v1.2.1/freepanel.fpk",
-              "sha256": "ace5ba1d7af21dd038752866ac4cd0336bccaa4a9dbb1fecc7218f24fe182b45",
-              "size": 20148431
-            }
-          }
-        },
-        "1.2.2": {
-          "changelog": "v1.2.2 紧急修复：登录页文字不可见\n- 修复登录页文字看不清/完全隐形：默认背景设置误把 CSS 渐变存成了图片模式，登录页按图片 URL 加载失败后变为白底，而默认深色主题的文字是近白色，导致标题/说明/输入框文字全部看不见\n- 后端默认背景模式修正为 gradient（新装用户直接生效）\n- 前端兼容历史数据（mode=image 但值是渐变）：自动按渐变渲染，并补图片加载失败时的兜底底色\n- 登录卡片改为主题自适应近纯色背景：无论壁纸深浅、主题明暗，文字都清晰可读\n- 沿用 v1.2.1 修复：登录页密码显示/隐藏眼睛按钮；图标重编码为标准 RGBA PNG（修复飞牛桌面图标不刷新/显示默认占位图）\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.2.1 体验修复\n- 登录页新增密码显示/隐藏开关（眼睛按钮），不再依赖浏览器自带行为\n- 修复应用图标格式：图标重编码为标准 RGBA PNG（8bit 非交错、无 iCCP 色域块），修复飞牛桌面图标无法刷新/显示默认图标的问题\n- 清理 jar 内历代版本积压的旧前端资产（包体从 21.7MB 降至 20.1MB）\n- Docker 面板连接失败提示中的应用名称统一为七玄Panel\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据",
-          "updated_at": "2026-10-13",
-          "packages": {
-            "all": {
-              "download_url": "https://github.com/jiankujidu/Store/releases/download/freepanel-v1.2.2/freepanel.fpk",
-              "sha256": "b15ccc69a7bdc0af673890b41150c79acf0568ddaeadb735f7c419d6be4a0764",
-              "size": 20130538
-            }
-          }
-        },
-        "1.4.0": {
-          "changelog": "v1.4.0 面板 UI 逐组件对齐 sun-panel 原版（重要升级）\n- 默认图标样式改为「详情卡片(info)」：图标左+标题右的 200px 横卡（minmax(200px) 网格），与原版默认观感一致；仍可在设置中切回宫格样式\n- 时钟默认不显示秒（对齐原版）\n- 内容上边距默认 5%（原版观感）\n- 新增磁盘监控卡：系统监控区补齐 / 等挂载点磁盘用量（used/free 格式、5px 细进度条），与原版一致\n- 系统监控卡片重写：CPU / 内存 / 运行时长 / 磁盘 横卡样式，白色细进度条，对齐原版 GenericMonitorCard\n- 默认分组示例调整为 APP\n- 老用户升级一次性迁移：自动套用上述默认观感（仅对从未自定义过相关设置的用户生效）\n- 应用 id / 数据目录不变，升级保留数据",
-          "updated_at": "2026-10-14",
-          "packages": {
-            "all": {
-              "download_url": "https://github.com/jiankujidu/Store/releases/download/freepanel-v1.4.0/freepanel.fpk",
-              "sha256": "606f200c2a617d3cd61713cc4721dd126fd6ce284a15a3966708c5a833bf6e98",
-              "size": 20223139
-            }
-          }
-        },
-        "1.4.1": {
-          "changelog": "v1.4.1 居中修复（重要）：修复面板整体偏左——v1.4.0 起 marginX 内联样式覆盖了容器的 margin:auto 居中，导致标题/搜索框/卡片全部靠左；现对齐 sun-panel 原版布局语义：外层容器始终水平居中，marginX 仅作用于内层内容边距",
-          "updated_at": "2026-10-14",
-          "packages": {
-            "all": {
-              "download_url": "https://github.com/jiankujidu/Store/releases/download/freepanel-v1.4.1/freepanel.fpk",
-              "sha256": "422153e0068a3b32d8406a2686defb8818fbb429282319f68c966be73a720ce0",
-              "size": 20223210
-            }
-          }
-        }
-      }
-    },
-    "netwatch": {
-      "display_name": "网络监控",
-      "desc": "实时网络流量监控工具，监控接口带宽、活跃连接、进程流量、协议分布等网络状态",
-      "platform": [
-        "all"
-      ],
-      "categories": [
-        "系统工具"
-      ],
-      "icon_url": "netwatch/ICON_256.PNG",
-      "preview_urls": [
-        "netwatch/Preview/screenshot_20260827_211808_com.trim.app.ohar.jpg",
-        "netwatch/Preview/screenshot_20260827_211822_com.trim.app.ohar.jpg",
-        "netwatch/Preview/screenshot_20260827_211833_com.trim.app.ohar.jpg",
-        "netwatch/Preview/screenshot_20260827_211837_com.trim.app.ohar.jpg",
-        "netwatch/Preview/screenshot_20260827_211849_com.trim.app.ohar.jpg"
-      ],
-      "run_as": "root",
-      "install_type": "",
-      "is_docker": false,
-      "maintainer": "一起瞎折腾",
-      "maintainer_url": "https://github.com/jiankujidu/Store",
+      "is_docker": true,
+      "maintainer": "1Panel",
+      "maintainer_url": "https://1panel.cn",
       "distributor": "一起瞎折腾",
       "distributor_url": "https://github.com/jiankujidu/Store",
       "bug_report_url": "https://jiankujidu.github.io",
       "releases": {
-        "0.6.2": {
-          "changelog": "v0.6.2\n历史时间段查看 + 导出路径选择 + 今日/本周上下行\n\n- 今日/本周统计卡区分上行与下行（两行布局独立着色）\n- 修复今日/本周统计卡内容显示不全（固定4列布局覆盖媒体查询）\n- 流量历史按时间段查看：最近 1h/24h/7d/30d + 自定义起止，从持久化数据取数\n- 区间导出所选时间段数据，文件名带时间戳\n- 导出支持选择保存目录（/volX 用户卷或应用数据目录），保存后提示完整路径\n- 修复区间导出文件名含非法字符（时间戳改安全格式 YYYYMMDD-HHMM）",
-          "updated_at": "2026-09-25T05:59:48",
+        "2.5.1": {
+          "changelog": "同步 1Panel 官方 V2 最新版本 v2.5.1\n- 面板功能与 1Panel 官方 v2.5.1 完全一致（镜像内为官方发布二进制）\n- 安装向导可自定义访问端口、安全入口路径、管理员用户名与密码\n- 容器配置 restart:always，NAS 关机重启后自动拉起，无需手动启动\n- 面板数据持久化到应用数据目录，重启与升级不丢配置",
+          "updated_at": "2026-12-04T00:01:34+08:00",
           "packages": {
             "all": {
-              "download_url": "netwatch/netwatch.fpk",
-              "sha256": "78f0e6e5df32bc55ac35a1e642b8208bcf25f6c621078001d0281fddc0975e2a",
-              "size": 5179353
-            }
-          }
-        }
-      }
-    },
-    "fnstore": {
-      "display_name": "应用商店",
-      "desc": "飞牛NAS 第三方应用商店。内置应用源，支持浏览/搜索/分类筛选应用，一键下载 fpk 并调用系统 appcenter-cli 自动安装；自动识别已安装应用与可更新版本，支持多应用源管理与国内加速。",
-      "platform": [
-        "all"
-      ],
-      "categories": [
-        "系统工具"
-      ],
-      "icon_url": "fnstore/ICON_256.PNG",
-      "preview_urls": [],
-      "run_as": "package",
-      "install_type": "",
-      "is_docker": false,
-      "maintainer": "一起瞎折腾",
-      "maintainer_url": "https://github.com/jiankujidu/Store",
-      "distributor": "一起瞎折腾",
-      "distributor_url": "https://github.com/jiankujidu/Store",
-      "bug_report_url": "https://jiankujidu.github.io",
-      "releases": {
-        "0.1.0": {
-          "changelog": "v0.1.0 首发\n\n- 应用浏览：卡片网格展示图标/名称/简介/版本/大小/更新日期\n- 搜索与筛选：关键词搜索、分类导航、全部/已安装/可更新 切换\n- 一键安装：点「安装」自动下载 fpk 并调用 appcenter-cli install-fpk 完成安装，实时进度与日志\n- 更新检测：读取 /var/apps 下 manifest 识别已安装版本，标记「可更新」\n- 多源管理：支持添加/删除应用源、启用/禁用\n- 国内加速：一键为所有请求加 gh-proxy 前缀\n- 应用详情：预览图、更新日志、包信息、复制下载地址",
-          "updated_at": "2026-09-27T12:00:00+08:00",
-          "packages": {
-            "all": {
-              "download_url": "fnstore/fnstore.fpk",
-              "sha256": "be96198340c5c3fc3e97633259449c297424c0daef2aedf5221f0624ab1723db",
-              "size": 20043
+              "download_url": "1panel/1panel.fpk",
+              "sha256": "278b6bb9d835f665c7ea33b1ea8ff2aadfe5009b68c66e9fd62326c084f99a14",
+              "size": 34660
             }
           }
         }
@@ -564,6 +193,410 @@
               "download_url": "appcenter/fn-appcenter.fpk",
               "sha256": "2c9acff3a09dbdeb11e02c822256c2c2b310b78322a8010fc1b4b27e79552f49",
               "size": 45532
+            }
+          }
+        }
+      }
+    },
+    "fnclearup": {
+      "display_name": "清理精灵",
+      "desc": "智能扫描系统，精准识别已卸载应用、网盘挂载和 Docker 的残留目录及重复文件，一键安全清理 - Node.js 版",
+      "platform": [
+        "all"
+      ],
+      "categories": [
+        "系统工具"
+      ],
+      "icon_url": "fnclearup/ICON_256.PNG",
+      "preview_urls": [
+        "fnclearup/Preview/screenshot_20260428_100127_com.trim.app.jpg",
+        "fnclearup/Preview/screenshot_20260428_100137_com.trim.app.jpg"
+      ],
+      "run_as": "root",
+      "install_type": "",
+      "is_docker": false,
+      "maintainer": "一起瞎折腾",
+      "maintainer_url": "https://github.com/jiankujidu/Store",
+      "distributor": "一起瞎折腾",
+      "distributor_url": "https://github.com/jiankujidu/Store",
+      "bug_report_url": "https://jiankujidu.github.io",
+      "releases": {
+        "0.11.0": {
+          "changelog": "### v0.11.0\n- 安全修复：CSRF 跨站请求防护（POST 写操作需网关认证 X-Trim-Userid 或同源）\n- 安全修复：sysclean 裸目标 id 不再能直接清理，路径白名单支持 glob（/vol*/@appcenter）\n- 完善：所有扫描页面（空间/相似/异常/重名）统一添加目录浏览按钮\n- 新增：P2-3 去重双段预哈希（头+尾 4KB，替代单段头部）\n- 新增：P2-2 重名冲突检测（重名 Tab，跨目录同名分组）\n- 新增：P2-1 下载残留检测（.part/.crdownload/.download/.partial/.aria2）\n- 新增：P0-3 异常文件检测（空文件/无效软链/损坏媒体）\n- 新增：P0-2 相似图片/视频检测（dHash + ffmpeg）\n- 新增：P0-1 磁盘空间分析（空间 Tab，卷用量/目录下钻/类型分布/大文件）\n- 分类分组：系统清理 5 类分类浏览（对齐 MangoDisk）\n- 测试覆盖：124/124",
+          "updated_at": "2026-09-19T16:55:36+08:00",
+          "packages": {
+            "all": {
+              "download_url": "fnclearup/fnclearup.fpk",
+              "sha256": "a27a861b647ecce2a9cb64b9e3d29fd40e35c48ff3191ca970b389ab8c9ec2d1",
+              "size": 494519
+            }
+          }
+        }
+      }
+    },
+    "fngetcookie": {
+      "display_name": "Cookie 提取器",
+      "desc": "通过代理方式自动捕获网站 Cookie 的工具。输入目标网站登录地址，在嵌入式浏览器中完成登录后自动提取 Cookie，支持复制 Netscape/JSON/Header 三种格式。",
+      "platform": [
+        "all"
+      ],
+      "categories": [
+        "系统工具"
+      ],
+      "icon_url": "fngetcookie/ICON_256.PNG",
+      "preview_urls": [
+        "fngetcookie/Preview/screenshot_20260613_082444_com.trim.app.jpg",
+        "fngetcookie/Preview/screenshot_20260613_082541_com.trim.app.jpg"
+      ],
+      "run_as": "package",
+      "install_type": "",
+      "is_docker": false,
+      "maintainer": "一起瞎折腾",
+      "maintainer_url": "https://github.com/jiankujidu/Store",
+      "distributor": "一起瞎折腾",
+      "distributor_url": "https://github.com/jiankujidu/Store",
+      "bug_report_url": "https://jiankujidu.github.io",
+      "releases": {
+        "0.2.1": {
+          "changelog": "v0.2.1\n安全加固与稳定性优化\n\n- 安全加固：SSRF 防内网/云元数据访问，CORS 同源校验，静态资源白名单防源码泄露\n- Cookie 增强：SameSite / Max-Age 完整解析，严格域匹配 + 路径前缀匹配\n- Cookie 持久化：应用重启后自动恢复，原子写入 + 损坏备份回退\n- 单条删除 + 值显隐：悬停删除指定 Cookie，敏感值默认隐藏\n- 会话测试：用已捕获 Cookie 重放请求验证登录态\n- 过期处理：Max-Age=0 / 已过期 Set-Cookie 自动删除\n- 稳定性：async 路由异常兜底，请求体上限，上游超时与连接清理",
+          "updated_at": "2026-09-11T09:27:52+08:00",
+          "packages": {
+            "all": {
+              "download_url": "fngetcookie/fngetcookie.fpk",
+              "sha256": "9becef952bf6f496cf341be2c751ade063accb3d8392ebf61c9ae250a05ae853",
+              "size": 287732
+            }
+          }
+        }
+      }
+    },
+    "fnlogpush": {
+      "display_name": "日志哨兵",
+      "desc": "飞牛NAS日志监控与多渠道推送工具，支持Docker容器监控、WebSocket实时推送健康状态，实时监控系统日志和备份进度，支持企业微信、钉钉、飞书、Bark、PushPlus、魔法推送、MeoW等推送渠道",
+      "platform": [
+        "all"
+      ],
+      "categories": [
+        "系统工具"
+      ],
+      "icon_url": "fnlogpush/ICON_256.PNG",
+      "preview_urls": [
+        "fnlogpush/Preview/screenshot_20260328_235846_com.trim.app.jpg",
+        "fnlogpush/Preview/screenshot_20260328_235900_com.trim.app.jpg",
+        "fnlogpush/Preview/screenshot_20260328_235926_com.trim.app.jpg",
+        "fnlogpush/Preview/screenshot_20260328_235952_com.trim.app.jpg",
+        "fnlogpush/Preview/screenshot_20260329_000017_com.trim.app.jpg",
+        "fnlogpush/Preview/screenshot_20260329_000040_com.trim.app.jpg",
+        "fnlogpush/Preview/screenshot_20260329_000102_com.trim.app.jpg"
+      ],
+      "run_as": "root",
+      "install_type": "",
+      "is_docker": false,
+      "maintainer": "一起瞎折腾",
+      "maintainer_url": "https://github.com/jiankujidu/Store",
+      "distributor": "一起瞎折腾",
+      "distributor_url": "https://github.com/jiankujidu/Store",
+      "bug_report_url": "https://jiankujidu.github.io",
+      "releases": {
+        "1.5.3": {
+          "changelog": "- 修复「Bark 推送配置保存不了」— pydantic 模型 BarkConfig 缺 device_key 字段，且 server_url 与前端/工厂期望的 server 字段名不符。pydantic 嵌套模型 extra 默认 ignore，model_validate + model_dump 会静默丢弃这两个字段，接口仍返回成功，导致配置保存后永不生效\n- 修复「PushPlus 主题配置保存不了」— PushPlusConfig 缺 topic 字段（同类问题，全项目扫描发现）\n- 新增 12 项渠道模型字段对齐测试，从机制上防止这一类「静默丢字段」问题复发\n- 同步 package-lock.json 版本号",
+          "packages": {
+            "all": {
+              "download_url": "fnlogpush/fnlogpush.fpk",
+              "sha256": "a0a370bc094a312a01e7e7fc8f508fc347f73ca1f031e91af64a237cc1232175",
+              "size": 987717
+            }
+          },
+          "updated_at": "2026-09-26"
+        }
+      }
+    },
+    "fnm3u8": {
+      "display_name": "m3u8下载器",
+      "desc": "支持多线程、多任务、断点续传的m3u8视频下载器，支持AES解密、批量下载、直播录制",
+      "platform": [
+        "all"
+      ],
+      "categories": [
+        "影音娱乐"
+      ],
+      "icon_url": "fnm3u8/ICON_256.PNG",
+      "preview_urls": [
+        "fnm3u8/Preview/screenshot_20260525_000100_com.trim.app.jpg"
+      ],
+      "run_as": "package",
+      "install_type": "",
+      "is_docker": false,
+      "maintainer": "一起瞎折腾",
+      "maintainer_url": "https://github.com/jiankujidu/Store",
+      "distributor": "一起瞎折腾",
+      "distributor_url": "https://github.com/jiankujidu/Store",
+      "bug_report_url": "https://jiankujidu.github.io",
+      "releases": {
+        "0.1.0": {
+          "changelog": "v0.1.0\n- 初始版本：m3u8视频下载，支持多线程/断点续传/AES解密/批量下载/直播录制\n- 状态筛选：全部/进行中/已完成/失败\n- 批量操作：全暂停/全开始/删除已完成\n- 浅色主题切换\n- 赞助功能\n- 安装/升级统计上报",
+          "updated_at": "2026-06-20T23:24:53+08:00",
+          "packages": {
+            "all": {
+              "download_url": "fnm3u8/fnm3u8.fpk",
+              "sha256": "90f4c828c035d19ea40dc74f4860ded55e49ed6ad94d824904043ecf7180c665",
+              "size": 376765
+            }
+          }
+        }
+      }
+    },
+    "fnm3u8dl": {
+      "display_name": "m3u8DL 专业下载器",
+      "desc": "专业视频下载工具，N_m3u8DL-RE 完整 Node.js 重写版，HLS+DASH+MSS 三协议解析、AES-128/SAMPLE-AES 自动解密、多线程并发下载、断点续传、批量添加、直播录制、网页嗅探、yt-dlp 下载、Cookie 管理、格式选择、实时速度/ETA显示、493个TDD测试覆盖",
+      "platform": [
+        "all"
+      ],
+      "categories": [
+        "影音娱乐"
+      ],
+      "icon_url": "fnm3u8dl/ICON_256.PNG",
+      "preview_urls": [
+        "fnm3u8dl/Preview/screenshot_20260526_192358_com.trim.app.jpg",
+        "fnm3u8dl/Preview/screenshot_20260526_192414_com.trim.app.jpg"
+      ],
+      "run_as": "package",
+      "install_type": "",
+      "is_docker": false,
+      "maintainer": "一起瞎折腾",
+      "maintainer_url": "https://github.com/jiankujidu/Store",
+      "distributor": "一起瞎折腾",
+      "distributor_url": "https://github.com/jiankujidu/Store",
+      "bug_report_url": "https://jiankujidu.github.io",
+      "releases": {
+        "0.9.0": {
+          "changelog": "v0.9.0\n对标 N_m3u8DL-RE 等开源项目优化 + 联系作者\n\n- save-pattern 命名模板: <Resolution>/<Bandwidth> 等占位符\n- custom-hls-method 加密覆盖: 手动指定 AES_128_ECB/NONE + KEY/IV\n- 批量任务导出/导入: /api/tasks/export + /api/tasks/import\n- 任务快照: JSON 保留每任务独立参数\n- 文件名兜底截断: 超 200 字符防 ENAMETOOLONG\n- 新增联系作者按钮: 弹窗显示 GitHub 仓库地址，支持一键复制\n- 已实现免改: ad-keyword 过滤 / ENDLIST 停录 / 限速\n\nv0.8.2\n10 项功能增强 + Code Review 5 项修复\n\n- O1: SSE 实时推送替代 3s 轮询\n- O2: per-task 实时速度 sparkline 折线图\n- O3: 智能 ETA — 30s 加权平均速度\n- O4: 断点续传 v2 — 跳过已下载 segment\n- O5: 多 part 并发下载 — worker pool\n- O6: aria2c 后端支持（检测到时自动启用）\n- O7: 批量操作面板 — 全选/反选/导出/重试/暂停/恢复/删除\n- O8: 拖拽排序 + 任务标签\n- O9: 内置视频播放器（HTTP Range 边下边播）\n- O10: M3U 列表导入 + 下载历史\n- Code Review 5 项修复\n- 修复: 页面底部版本号硬编码 0.8.0 → 0.8.2\n\nv0.8.1\n格式修复 + Code Review 重构\n\n- 修复: 输出格式始终为 .ts（muxFormat='mp4' 默认）\n- 修复: ffmpeg 只映射第一路流（-map 0 保留所有流）\n- 修复: 混流后 finalSize 仍读 .ts\n- 修复: 混流后 .ts 源文件残留\n- 修复: yt-dlp 硬编码 .mp4（动态使用 muxFormat）\n- 修复: ffmpeg/mkvmerge 无超时（加 timeout: 300000）\n- 测试: 159/159 pass\n\nv0.8.0\n- 视觉重构: 蓝紫色系主题 + 交互动效 + 任务卡状态色条 + 骨架屏\n- 新增: 网页嗅探 m3u8 + yt-dlp 下载模式 + Cookie 管理模块\n- 新增: yt-dlp 格式下拉框选择 + 显示网站名/18+标签/播放量等\n- 安全: Cookie 上传 1MB 限制 + 路径穿越校验\n- 优化: KPI 速度完成后归零 + 嗅探 fallback 去重\n- 测试: 493+ pass，inline onclick 全量覆盖",
+          "updated_at": "2026-09-21T14:37:01+08:00",
+          "packages": {
+            "all": {
+              "download_url": "fnm3u8dl/fnm3u8dl.fpk",
+              "sha256": "61c696bdda87162871c876db7da3b07efb6f5fe4346f9b3f418d6b0974048485",
+              "size": 6657470
+            }
+          }
+        }
+      }
+    },
+    "fnstore": {
+      "display_name": "应用商店",
+      "desc": "飞牛NAS 第三方应用商店。内置应用源，支持浏览/搜索/分类筛选应用，一键下载 fpk 并调用系统 appcenter-cli 自动安装；自动识别已安装应用与可更新版本，支持多应用源管理与国内加速。",
+      "platform": [
+        "all"
+      ],
+      "categories": [
+        "系统工具"
+      ],
+      "icon_url": "fnstore/ICON_256.PNG",
+      "preview_urls": [],
+      "run_as": "package",
+      "install_type": "",
+      "is_docker": false,
+      "maintainer": "一起瞎折腾",
+      "maintainer_url": "https://github.com/jiankujidu/Store",
+      "distributor": "一起瞎折腾",
+      "distributor_url": "https://github.com/jiankujidu/Store",
+      "bug_report_url": "https://jiankujidu.github.io",
+      "releases": {
+        "0.1.0": {
+          "changelog": "v0.1.0 首发\n\n- 应用浏览：卡片网格展示图标/名称/简介/版本/大小/更新日期\n- 搜索与筛选：关键词搜索、分类导航、全部/已安装/可更新 切换\n- 一键安装：点「安装」自动下载 fpk 并调用 appcenter-cli install-fpk 完成安装，实时进度与日志\n- 更新检测：读取 /var/apps 下 manifest 识别已安装版本，标记「可更新」\n- 多源管理：支持添加/删除应用源、启用/禁用\n- 国内加速：一键为所有请求加 gh-proxy 前缀\n- 应用详情：预览图、更新日志、包信息、复制下载地址",
+          "updated_at": "2026-09-27T12:00:00+08:00",
+          "packages": {
+            "all": {
+              "download_url": "fnstore/fnstore.fpk",
+              "sha256": "be96198340c5c3fc3e97633259449c297424c0daef2aedf5221f0624ab1723db",
+              "size": 20043
+            }
+          }
+        }
+      }
+    },
+    "fnytdlp": {
+      "display_name": "视频下载器",
+      "desc": "集成 yt-dlp 的飞牛 NAS 视频下载工具，支持 1872+ 视频站（YouTube/B站/抖音/西瓜/微博/推特 等），自适应 x86_64/aarch64 双 binary，KPI Dashboard + SSE 实时进度 + 任务详情弹窗 + 下载路径浏览 + 多网站 Cookie 任务级透传 + SponsorBlock 广告跳过 + 频道订阅自动检查新内容（增量下载 + 表格化 UI）",
+      "platform": [
+        "all"
+      ],
+      "categories": [
+        "影音娱乐"
+      ],
+      "icon_url": "fnytdlp/ICON_256.PNG",
+      "preview_urls": [
+        "fnytdlp/Preview/screenshot_20260609_234454_com.trim.app.jpg",
+        "fnytdlp/Preview/screenshot_20260609_234459_com.trim.app.jpg",
+        "fnytdlp/Preview/screenshot_20260609_234507_com.trim.app.jpg",
+        "fnytdlp/Preview/screenshot_20260609_234523_com.trim.app.jpg"
+      ],
+      "run_as": "package",
+      "install_type": "",
+      "is_docker": false,
+      "maintainer": "一起瞎折腾",
+      "maintainer_url": "https://github.com/jiankujidu/Store",
+      "distributor": "一起瞎折腾",
+      "distributor_url": "https://github.com/jiankujidu/Store",
+      "bug_report_url": "https://jiankujidu.github.io",
+      "releases": {
+        "0.7.2": {
+          "changelog": "v0.7.2\n\n质量预设/容器格式点击修复 + 单链接质量下拉框 + FFmpeg 路径设置\n\n- 🐛 修复质量预设/容器格式按钮点击无反应: 补齐缺失CSS(基础/hover/选中态)+DOM0级绑定兜底\n- ⬇️ 单链接质量下拉框: 粘单链接解析后按实际分辨率/音频档生成下拉框, video-only自动拼最佳音频\n- 🎞️ FFmpeg 路径设置+自动检测: 设置→高级新增路径输入框+🔍检测按钮, 检测到自动保存, 转码时 yt-dlp 收到 --ffmpeg-location 调用\n- 🗑 移除首页视频/音频分类 tab: 按ext筛选对下载中任务(ext为空)无效, 两个分类已删除\n",
+          "updated_at": "2026-09-22",
+          "packages": {
+            "all": {
+              "download_url": "fnytdlp/fnytdlp.fpk",
+              "sha256": "6cf53fb2ab884913c7ecd5c42beec07a82ace431dcc09ee78c06684374942321",
+              "size": 80176744
+            }
+          }
+        }
+      }
+    },
+    "freepanel": {
+      "display_name": "七玄Panel",
+      "desc": "免费开源的 NAS/浏览器导航面板：导航卡片管理、系统状态监控、天气/时钟小部件、内网/外网切换、主题外观、多账户隔离；JSON 持久化，无需数据库",
+      "platform": [
+        "all"
+      ],
+      "categories": [
+        "系统工具"
+      ],
+      "icon_url": "freepanel/ICON_256.PNG",
+      "preview_urls": [],
+      "run_as": "root",
+      "install_type": "",
+      "is_docker": false,
+      "maintainer": "一起瞎折腾",
+      "maintainer_url": "https://github.com/jiankujidu/Store",
+      "distributor": "一起瞎折腾",
+      "distributor_url": "https://github.com/jiankujidu/Store",
+      "bug_report_url": "https://github.com/jiankujidu/Store/issues",
+      "releases": {
+        "1.4.2": {
+          "changelog": "v1.4.2 功能对齐补全（重要）：所有功能对齐 sun-panel 原版\n- 新增数据备份与恢复：控制台一键导出 JSON 备份 / 从备份恢复（含设置+分类+链接），不影响账号密码，对齐 sun-panel 的 Import/Export\n- 分类支持拖拽排序\n- 卡片风格设置真正生效：玻璃拟态 / 紧凑 / 仅图标\n- 单链接图标样式生效：实底 / 透明 / 圆形\n- 自动切换主题生效：按本地时间 6:00–18:00 浅色、其余深色\n- 时钟时区设置生效\n- 用户可见分类生效：按账户白名单过滤\n- 分类新增「访客隐藏」右键开关：公开模式下可隐藏指定分类\n- 升级保留数据",
+          "updated_at": "2026-10-14",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/jiankujidu/Store/releases/download/freepanel-v1.4.2/freepanel.fpk",
+              "sha256": "c85a8721eaeb486d712b8923102a249a114e5daaf79977aa3add72216a86c360",
+              "size": 20227868
+            }
+          }
+        },
+        "1.3.1": {
+          "changelog": "v1.3.1 观感修正与发布包修复（重要升级）\n- 天气组件一次迁移关闭：旧版默认开启天气（sun-panel 原版无天气），升级时对未显式配置过城市的用户自动关闭，升级后默认观感即对齐原版；显式配过城市的用户保留选择\n- 访客体验修复：公开模式下匿名访客可正常读取面板数据与系统状态（此前分类/设置/监控接口对未登录请求报错，导致公开面板空白、监控显示未登录）\n- 新增分享直链：面板地址带 #/?guest=1 即可免点击直接进入访客模式\n- 修复设置保存接口的空内容防护（避免异常请求写坏设置文件）\n- 清理 jar 内多代前端资产积压（包体 20.6MB→20.2MB）\n- 沿用 v1.3.0 sun-panel 原版组件级 UI 复刻；应用 id / 数据目录不变，升级保留数据",
+          "updated_at": "2026-10-14",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/jiankujidu/Store/releases/download/freepanel-v1.3.1/freepanel.fpk",
+              "sha256": "2cc98aa0a24d9191cc6edbabd2b4971252dbb00bf0755251f6062ad587a35098",
+              "size": 20219196
+            }
+          }
+        },
+        "1.3.0": {
+          "changelog": "v1.3.0 界面对齐 sun-panel 原版（组件级复刻）\n- 面板 UI 按 sun-panel 原版逐组件复刻：全屏壁纸+暗色遮罩、大标题+分隔符+时钟、搜索框、分组纵向排列、宫格/详情双形态图标\n- 图标卡片对齐原版：70×70 圆角(16px)半透明卡片 #2a2a2a6b，宫格标题置于卡片下方并带文字投影；详情卡为 70px 图标区+标题+描述\n- 网格对齐原版：宫格 minmax(75px)/详情 minmax(200px)，间距 18px，500px 以下详情降为 150px\n- 系统监控对齐原版：info 模式为 60px 图标+label/值+白色细进度条；icon 模式为环形进度；移除此前的彩色进度条与网卡卡片的自定义样式\n- 天气小部件改为默认关闭（原版无天气），需要时可在控制台开启\n- 新增统一图标渲染组件 PanelIcon（iconify / 图片 / favicon / 首字母回退）\n- 沿用 v1.2.2 登录页文字隐形修复；应用 id / 反代前缀 / 数据目录不变，升级保留数据",
+          "updated_at": "2026-10-13",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/jiankujidu/Store/releases/download/freepanel-v1.3.0/freepanel.fpk",
+              "sha256": "ae3b8af387c575f01f1f16cc8b591c9bbe75aa8ff929ff37a5e188e9cb1a11ae",
+              "size": 20627363
+            }
+          }
+        },
+        "1.2.0": {
+          "changelog": "v1.2.0 界面对齐 sun-panel 原版\n- 全新面板界面：全屏壁纸（模糊+缩放+暗色遮罩）、大标题+分隔符+时钟、搜索框、系统状态监控卡片行\n- 图标双形态：宫格(icon)圆角图标 / 详情(info)卡片（70px 大图标+描述文字），控制台可切换\n- 分组纵向排列、悬停显示分组操作按钮、右下角悬浮按钮组（内网/外网切换、外观设置、控制台、退出）\n- 搜索框/时钟/天气/系统监控全部重做为半透明卡片风格；时钟支持显示秒\n- 控制台新增「面板外观」设置区：大标题文字、壁纸模糊度、遮罩浓度、边距、内容最大宽度、图标样式、图标文字色、隐藏描述/标题等\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.1.0\n- 搜索引擎：搜索框支持多引擎下拉切换，控制台可自定义增删改搜索引擎（名称/URL/图标）\n- 图标系统：链接图标支持 iconify 名称、本地上传、图库选择、favicon 一键获取；支持图标背景色与圆形/方形样式\n- 内网/外网双地址：链接可分别配置内网与外网地址，顶栏一键切换可见范围，右键菜单可选地址打开\n- 卡片交互：中键新窗口打开、右键菜单（新窗口/小窗/当前页/复制地址）、iframe 小窗预览、HTML5 拖拽排序（分类内排序 + 跨分类移动）\n- 图库/文件管理：图片上传（图标/壁纸分类）、删除、复制外链、一键设为壁纸\n- Docker 面板：容器列表、启动/停止/重启（经 Docker Engine API，控制台配置 endpoint 与 TLS）\n- 公开模式：开启后未登录访客可只读浏览面板；敏感字段（Docker endpoint、自定义 JS）对访客隐藏\n- 会话时长可配置（默认 168 小时）；页脚自定义文本；自定义 JS 注入\n- 加载性能：本地缓存优先渲染 + 骨架屏\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.0.5\n- 桌面入口改为浏览器打开：ui/config 入口类型由 iframe（桌面内嵌弹窗）改为 url，点击桌面图标将在浏览器新标签页打开 http://<NAS IP>:47960，不再弹桌面小窗\n- manifest 新增 service_port=47960，与桌面入口声明的端口一致\n- 版本号同步升级为 1.0.5（登录页/顶栏/浏览器标题可见）\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.0.4\n- 版本号展示：登录页标题下方、顶栏logo 旁新增版本徽标，浏览器标签标题同步为「七玄Panel v1.0.4」；版本由后端 bootstrap 接口下发（freepanel.version 配置，jar manifest 兜底）\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.0.3\n- 全新品牌：更名「七玄Panel」，更换七玄 logo（应用中心图标、桌面入口图标、前端 favicon/登录页/顶栏同步更新）\n- 面板标题默认值改为 七玄Panel\n\nv1.0.2\n- 修复桌面入口打开白屏/404：新增网关前缀剥离过滤器，兼容飞牛 /app/freepanel 反代透传前缀\n- 修复无限 forward 循环导致的 500\n- 前端资源基址改为 /app/freepanel/ 绝对前缀\n\nv1.0.1\n- 补齐 ui/config 桌面入口配置；默认端口 47960\n- 新增 socat unix socket 桥\n\nv1.0.0\n- 导航卡片管理、系统状态监控、天气/时钟小部件、多账户隔离、JSON 持久化",
+          "updated_at": "2026-10-13",
+          "packages": {
+            "all": {
+              "download_url": "freepanel/freepanel.fpk",
+              "sha256": "2e97be702c13e6802bbd12823ccea011aa38f775fa4ab574b2629638adf8d82a",
+              "size": 21689426
+            }
+          }
+        },
+        "1.2.1": {
+          "changelog": "v1.2.1 体验修复\n- 登录页新增密码显示/隐藏开关（眼睛按钮），不再依赖浏览器自带行为\n- 修复应用图标格式：图标重编码为标准 RGBA PNG（8bit 非交错、无 iCCP 色域块），修复飞牛桌面图标无法刷新/显示默认图标的问题\n- 清理 jar 内历代版本积压的旧前端资产（包体从 21.7MB 降至 20.1MB）\n- Docker 面板连接失败提示中的应用名称统一为七玄Panel\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.2.0 界面对齐 sun-panel 原版\n- 全新面板界面：全屏壁纸（模糊+缩放+暗色遮罩）、大标题+分隔符+时钟、搜索框、系统状态监控卡片行\n- 图标双形态：宫格(icon)圆角图标 / 详情(info)卡片（70px 大图标+描述文字），控制台可切换\n- 分组纵向排列、悬停显示分组操作按钮、右下角悬浮按钮组（内网/外网切换、外观设置、控制台、退出）\n- 搜索框/时钟/天气/系统监控全部重做为半透明卡片风格；时钟支持显示秒\n- 控制台新增「面板外观」设置区：大标题文字、壁纸模糊度、遮罩浓度、边距、内容最大宽度、图标样式、图标文字色、隐藏描述/标题等\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.1.0\n- 搜索引擎：搜索框支持多引擎下拉切换，控制台可自定义增删改搜索引擎（名称/URL/图标）\n- 图标系统：链接图标支持 iconify 名称、本地上传、图库选择、favicon 一键获取；支持图标背景色与圆形/方形样式\n- 内网/外网双地址：链接可分别配置内网与外网地址，顶栏一键切换可见范围，右键菜单可选地址打开\n- 卡片交互：中键新窗口打开、右键菜单（新窗口/小窗/当前页/复制地址）、iframe 小窗预览、HTML5 拖拽排序（分类内排序 + 跨分类移动）\n- 图库/文件管理：图片上传（图标/壁纸分类）、删除、复制外链、一键设为壁纸\n- Docker 面板：容器列表、启动/停止/重启（经 Docker Engine API，控制台配置 endpoint 与 TLS）\n- 公开模式：开启后未登录访客可只读浏览面板；敏感字段（Docker endpoint、自定义 JS）对访客隐藏\n- 会话时长可配置（默认 168 小时）；页脚自定义文本；自定义 JS 注入\n- 加载性能：本地缓存优先渲染 + 骨架屏\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.0.5\n- 桌面入口改为浏览器打开：ui/config 入口类型由 iframe（桌面内嵌弹窗）改为 url，点击桌面图标将在浏览器新标签页打开 http://<NAS IP>:47960，不再弹桌面小窗\n- manifest 新增 service_port=47960，与桌面入口声明的端口一致\n- 版本号同步升级为 1.0.5（登录页/顶栏/浏览器标题可见）\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.0.4\n- 版本号展示：登录页标题下方、顶栏logo 旁新增版本徽标，浏览器标签标题同步为「七玄Panel v1.0.4」；版本由后端 bootstrap 接口下发（freepanel.version 配置，jar manifest 兜底）\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.0.3\n- 全新品牌：更名「七玄Panel」，更换七玄 logo（应用中心图标、桌面入口图标、前端 favicon/登录页/顶栏同步更新）\n- 面板标题默认值改为 七玄Panel\n\nv1.0.2\n- 修复桌面入口打开白屏/404：新增网关前缀剥离过滤器，兼容飞牛 /app/freepanel 反代透传前缀\n- 修复无限 forward 循环导致的 500\n- 前端资源基址改为 /app/freepanel/ 绝对前缀\n\nv1.0.1\n- 补齐 ui/config 桌面入口配置；默认端口 47960\n- 新增 socat unix socket 桥\n\nv1.0.0\n- 导航卡片管理、系统状态监控、天气/时钟小部件、多账户隔离、JSON 持久化",
+          "updated_at": "2026-10-13",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/jiankujidu/Store/releases/download/freepanel-v1.2.1/freepanel.fpk",
+              "sha256": "ace5ba1d7af21dd038752866ac4cd0336bccaa4a9dbb1fecc7218f24fe182b45",
+              "size": 20148431
+            }
+          }
+        },
+        "1.2.2": {
+          "changelog": "v1.2.2 紧急修复：登录页文字不可见\n- 修复登录页文字看不清/完全隐形：默认背景设置误把 CSS 渐变存成了图片模式，登录页按图片 URL 加载失败后变为白底，而默认深色主题的文字是近白色，导致标题/说明/输入框文字全部看不见\n- 后端默认背景模式修正为 gradient（新装用户直接生效）\n- 前端兼容历史数据（mode=image 但值是渐变）：自动按渐变渲染，并补图片加载失败时的兜底底色\n- 登录卡片改为主题自适应近纯色背景：无论壁纸深浅、主题明暗，文字都清晰可读\n- 沿用 v1.2.1 修复：登录页密码显示/隐藏眼睛按钮；图标重编码为标准 RGBA PNG（修复飞牛桌面图标不刷新/显示默认占位图）\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据\n\nv1.2.1 体验修复\n- 登录页新增密码显示/隐藏开关（眼睛按钮），不再依赖浏览器自带行为\n- 修复应用图标格式：图标重编码为标准 RGBA PNG（8bit 非交错、无 iCCP 色域块），修复飞牛桌面图标无法刷新/显示默认图标的问题\n- 清理 jar 内历代版本积压的旧前端资产（包体从 21.7MB 降至 20.1MB）\n- Docker 面板连接失败提示中的应用名称统一为七玄Panel\n- 应用 id / 反代前缀 / 数据目录不变，升级保留数据",
+          "updated_at": "2026-10-13",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/jiankujidu/Store/releases/download/freepanel-v1.2.2/freepanel.fpk",
+              "sha256": "b15ccc69a7bdc0af673890b41150c79acf0568ddaeadb735f7c419d6be4a0764",
+              "size": 20130538
+            }
+          }
+        },
+        "1.4.0": {
+          "changelog": "v1.4.0 面板 UI 逐组件对齐 sun-panel 原版（重要升级）\n- 默认图标样式改为「详情卡片(info)」：图标左+标题右的 200px 横卡（minmax(200px) 网格），与原版默认观感一致；仍可在设置中切回宫格样式\n- 时钟默认不显示秒（对齐原版）\n- 内容上边距默认 5%（原版观感）\n- 新增磁盘监控卡：系统监控区补齐 / 等挂载点磁盘用量（used/free 格式、5px 细进度条），与原版一致\n- 系统监控卡片重写：CPU / 内存 / 运行时长 / 磁盘 横卡样式，白色细进度条，对齐原版 GenericMonitorCard\n- 默认分组示例调整为 APP\n- 老用户升级一次性迁移：自动套用上述默认观感（仅对从未自定义过相关设置的用户生效）\n- 应用 id / 数据目录不变，升级保留数据",
+          "updated_at": "2026-10-14",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/jiankujidu/Store/releases/download/freepanel-v1.4.0/freepanel.fpk",
+              "sha256": "606f200c2a617d3cd61713cc4721dd126fd6ce284a15a3966708c5a833bf6e98",
+              "size": 20223139
+            }
+          }
+        },
+        "1.4.1": {
+          "changelog": "v1.4.1 居中修复（重要）：修复面板整体偏左——v1.4.0 起 marginX 内联样式覆盖了容器的 margin:auto 居中，导致标题/搜索框/卡片全部靠左；现对齐 sun-panel 原版布局语义：外层容器始终水平居中，marginX 仅作用于内层内容边距",
+          "updated_at": "2026-10-14",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/jiankujidu/Store/releases/download/freepanel-v1.4.1/freepanel.fpk",
+              "sha256": "422153e0068a3b32d8406a2686defb8818fbb429282319f68c966be73a720ce0",
+              "size": 20223210
+            }
+          }
+        }
+      }
+    },
+    "netwatch": {
+      "display_name": "网络监控",
+      "desc": "实时网络流量监控工具，监控接口带宽、活跃连接、进程流量、协议分布等网络状态",
+      "platform": [
+        "all"
+      ],
+      "categories": [
+        "系统工具"
+      ],
+      "icon_url": "netwatch/ICON_256.PNG",
+      "preview_urls": [
+        "netwatch/Preview/screenshot_20260827_211808_com.trim.app.ohar.jpg",
+        "netwatch/Preview/screenshot_20260827_211822_com.trim.app.ohar.jpg",
+        "netwatch/Preview/screenshot_20260827_211833_com.trim.app.ohar.jpg",
+        "netwatch/Preview/screenshot_20260827_211837_com.trim.app.ohar.jpg",
+        "netwatch/Preview/screenshot_20260827_211849_com.trim.app.ohar.jpg"
+      ],
+      "run_as": "root",
+      "install_type": "",
+      "is_docker": false,
+      "maintainer": "一起瞎折腾",
+      "maintainer_url": "https://github.com/jiankujidu/Store",
+      "distributor": "一起瞎折腾",
+      "distributor_url": "https://github.com/jiankujidu/Store",
+      "bug_report_url": "https://jiankujidu.github.io",
+      "releases": {
+        "0.6.2": {
+          "changelog": "v0.6.2\n历史时间段查看 + 导出路径选择 + 今日/本周上下行\n\n- 今日/本周统计卡区分上行与下行（两行布局独立着色）\n- 修复今日/本周统计卡内容显示不全（固定4列布局覆盖媒体查询）\n- 流量历史按时间段查看：最近 1h/24h/7d/30d + 自定义起止，从持久化数据取数\n- 区间导出所选时间段数据，文件名带时间戳\n- 导出支持选择保存目录（/volX 用户卷或应用数据目录），保存后提示完整路径\n- 修复区间导出文件名含非法字符（时间戳改安全格式 YYYYMMDD-HHMM）",
+          "updated_at": "2026-09-25T05:59:48",
+          "packages": {
+            "all": {
+              "download_url": "netwatch/netwatch.fpk",
+              "sha256": "78f0e6e5df32bc55ac35a1e642b8208bcf25f6c621078001d0281fddc0975e2a",
+              "size": 5179353
             }
           }
         }
