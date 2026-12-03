@@ -1,0 +1,111 @@
+# 1Panel 飞牛 NAS 应用
+
+> 1Panel 官方服务器运维面板（V2 版本）· 一站式管理网站、数据库、Docker、计划任务与 AI 智能体
+
+[![Platform](https://img.shields.io/badge/platform-FNOS-blue)](https://www.fnnas.com/)
+[![Version](https://img.shields.io/badge/version-2.5.1-green)](https://1panel.cn)
+[![Upstream](https://img.shields.io/badge/1Panel-v2.5.1-orange)](https://github.com/1Panel-dev/1Panel)
+
+## 应用简介
+
+1Panel 是一款现代化、开源的 Linux 服务器运维管理面板，同时也是轻量级的 AI 管理平台。
+本应用通过 Docker 部署官方 1Panel V2 版本，在飞牛 fnOS 上提供完整的面板能力。
+
+## 功能特性
+
+### 🐳 容器与网站
+- 可视化 Docker 容器 / 镜像 / 卷管理
+- 一键建站：WordPress、Halo、Typecho 等
+- 域名绑定与 SSL 证书自动续期
+
+### 🗄️ 数据库与应用
+- MySQL、PostgreSQL、MongoDB 数据库管理
+- 应用商店一键安装、升级、回滚
+- 计划任务（cron）可视化配置
+
+### 🤖 AI 与工具
+- AI 智能体与本地大模型管理
+- 主机监控、日志审计、文件管理
+- 备份与还原、S3 异地备份
+
+### 🔁 开机自启
+- 容器配置 `restart: always`，NAS 重启后自动拉起，无需手动干预
+- 数据持久化在应用数据目录（`var/opt`），重启不丢配置
+
+## 安装说明
+
+### 前置条件
+飞牛系统中需已安装并启动 **Docker** 应用（1Panel 需要通过 `/var/run/docker.sock`
+管理本机容器）。
+
+### 安装步骤
+1. 在飞牛 fnOS「应用中心」中搜索 **1Panel**，点击安装。
+2. 按向导填写配置：
+   - **面板访问端口**：默认 `10086`
+   - **安全入口路径**：默认 `entrance`
+   - **管理员用户名 / 密码**：默认用户名 `admin`，密码自行设置
+3. 安装完成后，在桌面点击 1Panel 图标即可打开面板。
+
+### 访问地址
+
+```
+http://<NAS地址>:<端口>/<安全入口路径>
+```
+
+例如：`http://192.168.1.10:10086/entrance`
+
+> 未拼接安全入口路径直接访问根路径会被 1Panel 拒绝，这是官方安全机制。
+
+### 查看随机密码
+若安装时密码留空，1Panel 官方镜像会自动生成随机密码，可在 Docker 应用中查看
+`1panel` 容器日志获取。
+
+## 注意事项
+
+- 1Panel 会挂载宿主机 `/var/run/docker.sock`，具备管理本机全部容器的能力，
+  请仅授予可信用户访问。
+- 面板端口请勿直接映射到公网，局域网内使用并妥善保管管理员密码。
+- 升级应用时，端口 / 安全入口 / 管理员账号密码会自动保留，无需重新填写。
+
+## 卸载说明
+
+卸载会停止并删除 1Panel 容器。面板数据保存在应用数据目录（`var/opt`），
+由飞牛按用户选择决定保留或删除。
+
+## 目录结构
+
+```
+1panel/
+├── app/
+│   ├── docker/
+│   │   ├── docker-compose.yaml   # 容器编排（含 restart: always）
+│   │   └── 1panel.env            # 安装向导生成的运行配置
+│   └── ui/
+│       ├── config                # 桌面入口（端口 + 安全入口路径）
+│       └── images/               # 1Panel 官方图标
+├── cmd/
+│   ├── main                      # start / stop / status
+│   ├── install_callback          # 生成 1panel.env 并校验向导输入
+│   ├── upgrade_callback          # 升级时恢复用户配置
+│   └── uninstall_callback        # 清理容器
+├── config/
+│   ├── privilege
+│   └── resource                  # docker-project 资源声明
+├── wizard/
+│   └── install                   # 安装向导
+├── manifest
+├── ICON.PNG
+└── ICON_256.PNG
+```
+
+## 相关链接
+
+- 1Panel 官网：https://1panel.cn
+- 1Panel 文档：https://1panel.cn/docs/v2/
+- 1Panel 源码：https://github.com/1Panel-dev/1Panel
+- 飞牛应用开放平台：https://developer.fnnas.com
+
+## 致谢
+
+- [1Panel](https://github.com/1Panel-dev/1Panel) —— 开源服务器运维面板
+- [飞牛 fnOS](https://www.fnnas.com/) —— 飞牛私有云
