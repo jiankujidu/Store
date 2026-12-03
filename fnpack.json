@@ -30,12 +30,23 @@
       "releases": {
         "2.5.1": {
           "changelog": "同步 1Panel 官方 V2 最新版本 v2.5.1\n- 面板功能与 1Panel 官方 v2.5.1 完全一致（镜像内为官方发布二进制）\n- 安装向导可自定义访问端口、安全入口路径、管理员用户名与密码\n- 容器配置 restart:always，NAS 关机重启后自动拉起，无需手动启动\n- 面板数据持久化到应用数据目录，重启与升级不丢配置",
-          "updated_at": "2026-12-04T00:01:34+08:00",
+          "updated_at": "2026-12-04T00:52:21+08:00",
           "packages": {
             "all": {
-              "download_url": "1panel/1panel.fpk",
+              "download_url": "1panel/1panel-2.5.1.fpk",
               "sha256": "278b6bb9d835f665c7ea33b1ea8ff2aadfe5009b68c66e9fd62326c084f99a14",
               "size": 34660
+            }
+          }
+        },
+        "2.5.2": {
+          "changelog": "修复安装向导端口校验无法通过的问题\n- 飞牛向导的 min/max 按【字符串长度】解释，此前把 1024-65535 的端口范围当成长度校验，\n  导致 10086 等任意合法端口都被判越界、安装无法继续；改用正则精确校验数值范围\n- 管理员密码改用单引号包裹写入 env 文件，避免密码中的 $ 被 Compose 插值静默篡改\n- 面板仍为 1Panel 官方 v2.5.1，容器 restart:always 开机自启策略不变",
+          "updated_at": "2026-12-04T00:52:21+08:00",
+          "packages": {
+            "all": {
+              "download_url": "1panel/1panel-2.5.2.fpk",
+              "sha256": "a7b76440588815fcfd1fcadba4bbe06d9c7fc7bdde30052261c6b773a8394bf1",
+              "size": 35118
             }
           }
         }
