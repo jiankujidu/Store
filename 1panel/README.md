@@ -3,7 +3,7 @@
 > 1Panel 官方服务器运维面板（V2 版本）· 一站式管理网站、数据库、Docker、计划任务与 AI 智能体
 
 [![Platform](https://img.shields.io/badge/platform-FNOS-blue)](https://www.fnnas.com/)
-[![Version](https://img.shields.io/badge/app-2.5.4-green)](https://1panel.cn)
+[![Version](https://img.shields.io/badge/app-2.5.5-green)](https://1panel.cn)
 [![Upstream](https://img.shields.io/badge/1Panel-v2.5.1-orange)](https://github.com/1Panel-dev/1Panel)
 
 ## 应用简介
@@ -61,11 +61,22 @@ http://<NAS地址>:<端口>/<安全入口路径>
 
 > 未拼接安全入口路径直接访问根路径会被 1Panel 拒绝，这是官方安全机制。
 
-### 管理员密码
-安装向导要求自行设置管理员密码，规则与 1Panel 官方一致：
+### 管理员账号与密码
+安装向导要求自行设置管理员用户名（3-30 位字母/数字/下划线）与密码，密码规则与 1Panel 官方一致：
 **8-30 位、不含空格、且至少包含「数字 / 字母 / 特殊字符」中的两类**。
-安装后可用该密码登录面板。若日后需要重置，可在 Docker 应用中执行
-`docker exec 1panel 1pctl update password`。
+
+安装后可用该账号密码登录面板。若日后需要重置：
+
+```bash
+# 查看当前用户名
+docker exec 1panel 1pctl user-info
+
+# 修改密码（交互式）
+docker exec -it 1panel 1pctl update password
+```
+
+> 提示：1Panel 面板内的「个人设置」与「安全设置 → 安全入口」均可自行修改，
+> 应用不会把你自己的改动改回去。
 
 ### 关于安全入口
 1Panel 面板带「安全入口」机制，访问时必须带上安装向导里设置的路径
