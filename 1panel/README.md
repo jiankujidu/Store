@@ -3,7 +3,7 @@
 > 1Panel 官方服务器运维面板（V2 版本）· 一站式管理网站、数据库、Docker、计划任务与 AI 智能体
 
 [![Platform](https://img.shields.io/badge/platform-FNOS-blue)](https://www.fnnas.com/)
-[![Version](https://img.shields.io/badge/app-2.5.8-green)](https://1panel.cn)
+[![Version](https://img.shields.io/badge/app-2.5.9-green)](https://1panel.cn)
 [![Upstream](https://img.shields.io/badge/1Panel-v2.5.1-orange)](https://github.com/1Panel-dev/1Panel)
 
 ## 应用简介
@@ -60,6 +60,23 @@ http://<NAS地址>:<端口>/<安全入口路径>
 例如：`http://192.168.1.10:10086/entrance`
 
 > 未拼接安全入口路径直接访问根路径会被 1Panel 拒绝，这是官方安全机制。
+
+### 诊断工具（登录不进去时用）
+
+如果按向导设置后仍无法登录，用下面的命令**一条搞定**——它会打印数据库里的真实状态，
+并在不一致时自动改写：
+
+```bash
+# 在飞牛终端 / SSH 中执行（应用目录按实际卷号调整）
+bash /vol1/@appcenter/1panel/docker/diagnose.sh
+```
+
+输出会明确告诉你：数据库里的用户名到底是什么、密码密文能否解密成你设置的密码。
+应用自身的配置日志在：
+
+```bash
+docker exec 1panel cat /opt/1panel/fnos-config.log
+```
 
 ### 管理员账号与密码
 安装向导要求自行设置管理员用户名（3-30 位字母/数字/下划线）与密码，密码规则与 1Panel 官方一致：
