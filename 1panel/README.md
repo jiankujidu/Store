@@ -3,7 +3,7 @@
 > 1Panel 官方服务器运维面板（V2 版本）· 一站式管理网站、数据库、Docker、计划任务与 AI 智能体
 
 [![Platform](https://img.shields.io/badge/platform-FNOS-blue)](https://www.fnnas.com/)
-[![Version](https://img.shields.io/badge/version-2.5.1-green)](https://1panel.cn)
+[![Version](https://img.shields.io/badge/app-2.5.4-green)](https://1panel.cn)
 [![Upstream](https://img.shields.io/badge/1Panel-v2.5.1-orange)](https://github.com/1Panel-dev/1Panel)
 
 ## 应用简介
@@ -32,6 +32,10 @@
 - 容器配置 `restart: always`，NAS 重启后自动拉起，无需手动干预
 - 数据持久化在应用数据目录（`var/opt`），重启不丢配置
 
+### ⬆️ 应用内版本升级
+- 1Panel 官方发布新版本后，在「应用设置 → 配置」里改版本号即可升级
+- 自动拉取新镜像并重建容器，**无需卸载重装**，数据完整保留
+
 ## 安装说明
 
 ### 前置条件
@@ -44,6 +48,7 @@
    - **面板访问端口**：默认 `10086`
    - **安全入口路径**：默认 `entrance`
    - **管理员用户名 / 密码**：默认用户名 `admin`，密码自行设置
+   - **1Panel 版本**：默认 `v2.5.1`（官方当前最新）
 3. 安装完成后，在桌面点击 1Panel 图标即可打开面板。
 
 ### 访问地址
@@ -67,12 +72,36 @@ http://<NAS地址>:<端口>/<安全入口路径>
 （例如 `http://192.168.1.10:10086/cmilove`），直接访问根路径会被拒绝。
 桌面图标已自动带上该路径。
 
+> 安全入口也可以在面板里自行修改（设置 → 安全 → 安全入口），修改后立即生效，
+> 应用不会把它改回去。
+
+## 升级 1Panel 版本
+
+**方式一：在应用设置里升级（推荐，无需重装）**
+
+1. 打开飞牛「应用中心 → 1Panel → 设置 → 配置」
+2. 把「1Panel 版本（镜像标签）」改成目标版本号，例如 `v2.5.2`
+3. 保存。应用会自动拉取新镜像并重建容器，约需 1-2 分钟
+4. 升级完成后用原地址与原密码访问即可，数据完整保留
+
+> 端口、安全入口、管理员账号密码在改版本时会自动沿用当前值，无需重填。
+
+**方式二：在 1Panel 面板里升级**
+
+1Panel 面板自带「版本升级」功能（面板 → 面板设置 → 版本升级），
+由官方完成下载与替换。注意：这种方式升级的是容器内的程序，
+若之后重建了容器，程序会回到镜像内的版本，需要用方式一固化。
+
+**查看当前可用版本**
+1Panel 官网 https://1panel.cn 或 GitHub Releases
+（https://github.com/1Panel-dev/1Panel/releases）会列出最新版本号。
+
 ## 注意事项
 
 - 1Panel 会挂载宿主机 `/var/run/docker.sock`，具备管理本机全部容器的能力，
   请仅授予可信用户访问。
 - 面板端口请勿直接映射到公网，局域网内使用并妥善保管管理员密码。
-- 升级应用时，端口 / 安全入口 / 管理员账号密码会自动保留，无需重新填写。
+- 升级应用时，端口 / 安全入口 / 管理员账号密码 / 1Panel 版本号会自动保留，无需重新填写。
 
 ## 卸载说明
 
@@ -86,20 +115,23 @@ http://<NAS地址>:<端口>/<安全入口路径>
 ├── app/
 │   ├── docker/
 │   │   ├── docker-compose.yaml   # 容器编排（含 restart: always）
-│   │   └── 1panel.env            # 安装向导生成的运行配置
+│   │   ├── 1panel.env            # 安装向导生成的运行配置
+│   │   └── configure.sh          # 容器内配置脚本（写入安全入口与账号）
 │   └── ui/
 │       ├── config                # 桌面入口（端口 + 安全入口路径）
 │       └── images/               # 1Panel 官方图标
 ├── cmd/
 │   ├── main                      # start / stop / status
 │   ├── install_callback          # 生成 1panel.env 并校验向导输入
+│   ├── config_callback           # 应用设置变更：写配置并重建容器（含版本升级）
 │   ├── upgrade_callback          # 升级时恢复用户配置
 │   └── uninstall_callback        # 清理容器
 ├── config/
 │   ├── privilege
 │   └── resource                  # docker-project 资源声明
 ├── wizard/
-│   └── install                   # 安装向导
+│   ├── install                   # 安装向导
+│   └── config                    # 应用设置页（端口/入口/账号/版本）
 ├── manifest
 ├── ICON.PNG
 └── ICON_256.PNG
