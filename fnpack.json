@@ -30,7 +30,7 @@
       "releases": {
         "1.0.0": {
           "changelog": "",
-          "updated_at": "2026-12-05T04:34:25+08:00",
+          "updated_at": "2026-12-05T04:58:55+08:00",
           "packages": {
             "all": {
               "download_url": "1panel/1panel-1.0.0.fpk",
@@ -41,7 +41,7 @@
         },
         "1.0.1": {
           "changelog": "",
-          "updated_at": "2026-12-05T04:34:25+08:00",
+          "updated_at": "2026-12-05T04:58:55+08:00",
           "packages": {
             "all": {
               "download_url": "1panel/1panel-1.0.1.fpk",
@@ -52,7 +52,7 @@
         },
         "1.0.2": {
           "changelog": "",
-          "updated_at": "2026-12-05T04:34:25+08:00",
+          "updated_at": "2026-12-05T04:58:55+08:00",
           "packages": {
             "all": {
               "download_url": "1panel/1panel-1.0.2.fpk",
@@ -63,7 +63,7 @@
         },
         "1.0.3": {
           "changelog": "",
-          "updated_at": "2026-12-05T04:34:25+08:00",
+          "updated_at": "2026-12-05T04:58:55+08:00",
           "packages": {
             "all": {
               "download_url": "1panel/1panel-1.0.3.fpk",
@@ -72,9 +72,20 @@
             }
           }
         },
+        "1.0.4": {
+          "changelog": "",
+          "updated_at": "2026-12-05T04:58:55+08:00",
+          "packages": {
+            "all": {
+              "download_url": "1panel/1panel-1.0.4.fpk",
+              "sha256": "6b64e149cc86c2eacce1017f5ea44ff8001ee15afc50644aee25475c36fe9ec8",
+              "size": 53264
+            }
+          }
+        },
         "2.5.1": {
           "changelog": "同步 1Panel 官方 V2 最新版本 v2.5.1\n- 面板功能与 1Panel 官方 v2.5.1 完全一致（镜像内为官方发布二进制）\n- 安装向导可自定义访问端口、安全入口路径、管理员用户名与密码\n- 容器配置 restart:always，NAS 关机重启后自动拉起，无需手动启动\n- 面板数据持久化到应用数据目录，重启与升级不丢配置",
-          "updated_at": "2026-12-05T04:34:25+08:00",
+          "updated_at": "2026-12-05T04:58:55+08:00",
           "packages": {
             "all": {
               "download_url": "1panel/1panel-2.5.1.fpk",
@@ -85,7 +96,7 @@
         },
         "2.5.2": {
           "changelog": "修复安装向导端口校验无法通过的问题\n- 飞牛向导的 min/max 按【字符串长度】解释，此前把 1024-65535 的端口范围当成长度校验，\n  导致 10086 等任意合法端口都被判越界、安装无法继续；改用正则精确校验数值范围\n- 管理员密码改用单引号包裹写入 env 文件，避免密码中的 $ 被 Compose 插值静默篡改\n- 面板仍为 1Panel 官方 v2.5.1，容器 restart:always 开机自启策略不变",
-          "updated_at": "2026-12-05T04:34:25+08:00",
+          "updated_at": "2026-12-05T04:58:55+08:00",
           "packages": {
             "all": {
               "download_url": "1panel/1panel-2.5.2.fpk",
@@ -96,7 +107,7 @@
         },
         "2.5.3": {
           "changelog": "修复安全入口不生效、面板打不开的问题\n- 根因：官方镜像 entrypoint 用 expect 设置入口/用户名/密码，但 expect 硬编码匹配英文提示\n  \"user:\"，而镜像 LANGUAGE=en 时实际提示是 \"Update user information: \"，\n  匹配失败 → expect 超时 exit 1 → 入口与用户名/密码均未写入，\n  访问安装向导里填的入口路径会提示「访问暂时不可用」\n- 修复：应用侧在容器运行后以语言无关的匹配方式重新配置，并直接写入安全入口\n- 密码规则对齐 1Panel 官方：8-30 位、不含空格、至少含数字/字母/特殊字符中的两类\n- 面板仍为 1Panel 官方 v2.5.1，容器 restart:always 开机自启策略不变",
-          "updated_at": "2026-12-05T04:34:25+08:00",
+          "updated_at": "2026-12-05T04:58:55+08:00",
           "packages": {
             "all": {
               "download_url": "1panel/1panel-2.5.3.fpk",
@@ -107,7 +118,7 @@
         },
         "2.5.4": {
           "changelog": "",
-          "updated_at": "2026-12-05T04:34:25+08:00",
+          "updated_at": "2026-12-05T04:58:55+08:00",
           "packages": {
             "all": {
               "download_url": "1panel/1panel-2.5.4.fpk",
@@ -118,7 +129,7 @@
         },
         "2.5.5": {
           "changelog": "",
-          "updated_at": "2026-12-05T04:34:25+08:00",
+          "updated_at": "2026-12-05T04:58:55+08:00",
           "packages": {
             "all": {
               "download_url": "1panel/1panel-2.5.5.fpk",
@@ -129,7 +140,7 @@
         },
         "2.5.6": {
           "changelog": "",
-          "updated_at": "2026-12-05T04:34:25+08:00",
+          "updated_at": "2026-12-05T04:58:55+08:00",
           "packages": {
             "all": {
               "download_url": "1panel/1panel-2.5.6.fpk",
@@ -140,7 +151,7 @@
         },
         "2.5.7": {
           "changelog": "",
-          "updated_at": "2026-12-05T04:34:25+08:00",
+          "updated_at": "2026-12-05T04:58:55+08:00",
           "packages": {
             "all": {
               "download_url": "1panel/1panel-2.5.7.fpk",
@@ -151,7 +162,7 @@
         },
         "2.5.8": {
           "changelog": "",
-          "updated_at": "2026-12-05T04:34:25+08:00",
+          "updated_at": "2026-12-05T04:58:55+08:00",
           "packages": {
             "all": {
               "download_url": "1panel/1panel-2.5.8.fpk",
@@ -162,7 +173,7 @@
         },
         "2.5.9": {
           "changelog": "",
-          "updated_at": "2026-12-05T04:34:25+08:00",
+          "updated_at": "2026-12-05T04:58:55+08:00",
           "packages": {
             "all": {
               "download_url": "1panel/1panel-2.5.9.fpk",
@@ -173,7 +184,7 @@
         },
         "2.5.10": {
           "changelog": "",
-          "updated_at": "2026-12-05T04:34:25+08:00",
+          "updated_at": "2026-12-05T04:58:55+08:00",
           "packages": {
             "all": {
               "download_url": "1panel/1panel-2.5.10.fpk",
