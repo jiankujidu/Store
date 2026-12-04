@@ -3,7 +3,7 @@
 > 1Panel 官方服务器运维面板（V2 版本）· 一站式管理网站、数据库、Docker、计划任务与 AI 智能体
 
 [![Platform](https://img.shields.io/badge/platform-FNOS-blue)](https://www.fnnas.com/)
-[![Version](https://img.shields.io/badge/app-2.5.5-green)](https://1panel.cn)
+[![Version](https://img.shields.io/badge/app-2.5.6-green)](https://1panel.cn)
 [![Upstream](https://img.shields.io/badge/1Panel-v2.5.1-orange)](https://github.com/1Panel-dev/1Panel)
 
 ## 应用简介
@@ -88,6 +88,23 @@ docker exec -it 1panel 1pctl update password
 
 ## 升级 1Panel 版本
 
+### 版本自动识别（默认）
+
+本应用默认使用 `latest` 镜像标签，**自动跟随 1Panel 官方最新版**：
+
+- 官方发布新版本后，镜像仓库会重建并推送 `latest` 标签
+- Docker Compose 规范规定：`latest` 标签即使在默认拉取策略下也总是会被拉取
+- 因此在飞牛应用中心重启本应用（或在配置页保存一次），即可升级到官方最新版
+- **不需要手填版本号，也不会遗漏新版本**
+
+需要固定在某个版本时，在「应用中心 → 1Panel → 设置 → 配置」里把版本改成
+`v2.5.1` 这样的具体版本号即可，之后一直停留在该版本。
+
+### 查看当前可用版本
+
+1Panel 官网 https://1panel.cn 或 GitHub Releases
+（https://github.com/1Panel-dev/1Panel/releases）会列出最新版本号。
+
 **方式一：在应用设置里升级（推荐，无需重装）**
 
 1. 打开飞牛「应用中心 → 1Panel → 设置 → 配置」
@@ -116,8 +133,13 @@ docker exec -it 1panel 1pctl update password
 
 ## 卸载说明
 
-卸载会停止并删除 1Panel 容器。面板数据保存在应用数据目录（`var/opt`），
-由飞牛按用户选择决定保留或删除。
+卸载时会弹出选项：
+
+- **保留数据**（默认）：面板数据（账号密码、站点配置、数据库连接信息等）保留在
+  `var/opt`，重新安装后可继续使用原有账号与配置
+- **清除数据**：彻底删除 `var/opt` 下的全部面板数据，不可恢复
+
+无论选哪个，容器都会被停止并删除。
 
 ## 目录结构
 
