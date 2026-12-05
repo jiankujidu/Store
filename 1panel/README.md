@@ -3,7 +3,7 @@
 > 1Panel 官方服务器运维面板（V2 版本）· 一站式管理网站、数据库、Docker、计划任务与 AI 智能体
 
 [![Platform](https://img.shields.io/badge/platform-FNOS-blue)](https://www.fnnas.com/)
-[![Version](https://img.shields.io/badge/app-1.0.4-green)](https://1panel.cn)
+[![Version](https://img.shields.io/badge/app-1.0.5-green)](https://1panel.cn)
 [![Upstream](https://img.shields.io/badge/1Panel-v2.5.1-orange)](https://github.com/1Panel-dev/1Panel)
 
 ## 应用简介
@@ -77,6 +77,17 @@ bash /vol1/@appcenter/1panel/docker/diagnose.sh
 ```bash
 docker exec 1panel cat /opt/1panel/fnos-config.log
 ```
+
+### 应用商店版本列表为空时
+
+若「应用商店 → 安装」弹窗里的「版本」显示“无数据”，可手动补回版本数据：
+
+```bash
+docker exec 1panel python3 /opt/1panel/repair_app_store.py
+```
+
+脚本只读取容器内已有的应用商店清单，不需要外网，重复执行安全。
+1.0.5 起，安装 / 升级 / 状态检查都会自动调用该修复。
 
 ### 管理员账号与密码
 安装向导要求自行设置管理员用户名（3-30 位字母/数字/下划线）与密码，密码规则与 1Panel 官方一致：
@@ -166,7 +177,8 @@ docker exec -it 1panel 1pctl update password
 │   ├── docker/
 │   │   ├── docker-compose.yaml   # 容器编排（含 restart: always）
 │   │   ├── 1panel.env            # 安装向导生成的运行配置
-│   │   └── configure.sh          # 容器内配置脚本（写入安全入口与账号）
+│   │   ├── configure.sh          # 容器内配置脚本（写入安全入口与账号）
+│   │   └── repair_app_store.py   # 应用商店版本数据本地修复
 │   └── ui/
 │       ├── config                # 桌面入口（端口 + 安全入口路径）
 │       └── images/               # 1Panel 官方图标
